@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>thymeleaf语法</title>
+    </head>
+    <body>
+        <h3>变量输出</h3>
+        <div th:text="${name}"></div>
+        <div th:text="李四"></div>
+
+        <h3>条件判断</h3>
+        <div th:if="${sex} ==  男士 ">这是11一位男士</div>
+        <div th:if="${sex} == '女' ">这是一位女士</div>
+        <br>
+        <div>
+            <span th:if="${age} == 18"> 18岁</span>
+            <span th:if="${age} == 19"> 19岁</span>
+            <span th:if="${age} == 20"> 20岁</span>
+            <span th:if="${age} == 21"> 21岁</span>
+        </div>
+
+        <h3>循环遍历迭代</h3>
+        <div>
+            <div th:each="name : ${list}">
+                <span th:text="${name}"></span>
+            </div>
+        </div>
+
+        <h3>域对象的获取</h3>
+
+        request: <span th:text="${request}"></span><br>
+<!--        request: <span th:text="${#httpServletRequest.getAttribute('request')}"></span><br>-->
+        session: <span th:text="${session.session1}"></span><br>
+        session: <span th:text="${session.session2}"></span><br>
+<!--        application: <span th:text="${application.appName1}"></span>-->
+        application: <span th:text="${application.appName2}"></span>
+
+        <h3>超链接</h3>
+        <a href="demo1">html自身访问demo1</a><br>
+        <a th:href="@{~/demo1}">使用thymeleaf访问demo1</a><br>
+        <a th:href="@{~/demo1 (id=1, name='serss')}">访问demo1传递参数</a><br>
+
+    </body>
+</html>
